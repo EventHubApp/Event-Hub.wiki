@@ -19,3 +19,4 @@ Welcome to the Slacks-LottoEvent wiki!
 	- [Test repository for Github setup](https://github.com/CMPUT301F24slacks/slacks)
 - Part 2:
 	- [[CRC Cards]]
+	- 
