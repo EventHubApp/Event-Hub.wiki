@@ -5,4 +5,3 @@
 ## Storyboard: Organizer Create an Event:
 
 ![[Pasted image 20241005151601.png]]
-
