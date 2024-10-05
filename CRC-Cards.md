@@ -15,15 +15,15 @@
 |Stores the events the user are organizing||
 
 ## UserController
-|Responsibilities                 |Collaborators                     |
-|-------------------------------|-----------------------------|
-|Add/Delete users and update the database |User|
-|Creates an user with the appropriate details| UserDB|
-|Checks if the sign-in information matches with an user|SignInActivity|
-|Updates appropriate user information|SignUpActivity|
-|Adds/Deletes the events the user have signed up for||
-|Adds/Updates/Deletes the invites the user has||
-|Adds/Updates/Deletes the events the user organizes||
+| Responsibilities                                       | Collaborators      |
+| ------------------------------------------------------ | ------------------ |
+| Add/Delete users and update the database               | User               |
+| Creates an user with the appropriate details           | UserDB             |
+| Checks if the sign-in information matches with an user | UserSignInActivity |
+| Updates appropriate user information                   | UserSignUpActivity |
+| Adds/Deletes the events the user have signed up for    |                    |
+| Adds/Updates/Deletes the invites the user has          |                    |
+| Adds/Updates/Deletes the events the user organizes     |                    |
 
 
 
@@ -39,44 +39,44 @@
 |-------------------------------|-----------------------------|
 |Connects to the Firebase database|UserDB|
 
-## SignInActivity
-|Responsibilities                 |Collaborators                     |
-|-------------------------------|-----------------------------|
-|Asks for the username  			  |User   								      |
-|Asks for the user password 		|SignUpActivity   			  |
-|Button to confirm sign in		 	| |
-|Has an interactive element that can switch to SignUpActivity||
+## UserSignInActivity
+| Responsibilities                                             | Collaborators      |
+| ------------------------------------------------------------ | ------------------ |
+| Asks for the username                                        | User               |
+| Asks for the user password                                   | UserSignUpActivity |
+| Button to confirm sign in                                    |                    |
+| Has an interactive element that can switch to SignUpActivity |                    |
 
-## SignUpActivity
-|Responsibilities                 |Collaborators                     |
-|-------------------------------|-----------------------------|
-|Asks for the username they would like   |        User |
-|Asks for the user password they would like |SignInActivity  |
-|Asks for what role they are signing up as (entrant/organizer)
-|Button to confirm sign up | |
-|Has an interactive element that can switch to SignInActivity||
-
+## UserSignUpActivity
+| Responsibilities                           | Collaborators      |
+| ------------------------------------------ | ------------------ |
+| Asks for the username they would like      | User               |
+| Asks for the user password they would like | UserSignInActivity |
+## UserProfileActivity
+| Responsibilities | Collaborators |
+| ---------------- | ------------- |
 # Event
 
 ## Event
-|Responsibilities                 |Collaborators                     |
-|-------------------------------|-----------------------------|
-|Stores the list of users that signed up||
-|Stores the list of users that have been invited||
-|Stores the list of users that have accepted their invitation||
-|Stores the list of organizers||
-|Stores the location of the event||
-|Stores the time of the event||
+| Responsibilities                                             | Collaborators |
+| ------------------------------------------------------------ | ------------- |
+| Stores the list of users that signed up                      |               |
+| Stores the list of users that have been invited              |               |
+| Stores the list of users that have accepted their invitation |               |
+| Stores the list of organizers                                |               |
+| Stores the location of the event                             |               |
+| Stores the time of the event                                 |               |
+| Stores the event poster image                                |               |
 
 ## EventController
-|Responsibilities                 |Collaborators                     |
-|-------------------------------|-----------------------------|
-|Add/Delete events and update the database|Event|
-|Randomly selects attendees from the sign-up pool|EventDB|
-|Notifies the user of an invite|UserController|
-|Adds/Deletes Organizers from an event||
-|Adds/Deletes an user from an event||
-|Updates event information||
+| Responsibilities                                 | Collaborators  |
+| ------------------------------------------------ | -------------- |
+| Add/Delete events and update the database        | Event          |
+| Randomly selects attendees from the sign-up pool | EventDB        |
+| Notifies the user of an invite                   | UserController |
+| Adds/Deletes Organizers from an event            |                |
+| Adds/Deletes an user from an event               |                |
+| Updates event information                        |                |
 
 ## EventDB
 |Responsibilities                 |Collaborators                     |
@@ -90,12 +90,35 @@
 |-------------------------------|-----------------------------|
 |Connects to the Firebase database|EventDB|
 
-## EventListActivity
-| Responsibilities                                             | Collaborators |
-| ------------------------------------------------------------ | ------------- |
-| Displays the list of events a given user can sign up for     | EventDB       |
-| Allows the user to go to EventInformationActivity upon input |               |
+## EventsUpcomingActivity
 
+| Responsibilities                                             | Collaborators    |
+| ------------------------------------------------------------ | ---------------- |
+| Displays the list of events a given user can sign up for     | EventDB          |
+| Allows the user to go to EventInformationActivity upon input | EventsController |
+|                                                              |                  |
+|                                                              |                  |
 
+## EventQRScanner
+| Responsibilities                                                      | Collaborators             |
+| --------------------------------------------------------------------- | ------------------------- |
+| Allows the user to scan an QR code to view information about an event | EventsUpcomingActivity    |
+| Ability to go back to the EventsUpcomingActivity                      | UserProfileActivity       |
+| Ability to go to the MyEventsActivity                                 | UserNotificationsActivity |
+| Ability to go to the UserProfileActivity                              | EventsController          |
+| Ability to go to the UserNotificationsActivity                        |                           |
 
+## EventInformationActivity
+| Responsibilities                                      | Collaborators             |
+| ----------------------------------------------------- | ------------------------- |
+| Shows a page with the complete details of an event    | EventUpcomingActivity     |
+| Able to go back to the EventsUpcomingActivity         | EventsController          |
+| Able to sign up for the event viewed                  | UserProfileActivity       |
+| Ability to go to the MyEventsActivity                 | UserNotificationsActivity |
+| Ability to go to the UserProfileActivity              |                           |
+| Ability to go to the UserNotificationsActivity        |                           |
+| Shows the EventSignUpFragment to confirm registration |                           |
 
+## EventSignUpFragment
+| Responsibilities                                      | Collaborators             |
+| ----------------------------------------------------- | ------------------------- |
