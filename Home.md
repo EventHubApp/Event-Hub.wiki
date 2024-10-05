@@ -1,6 +1,6 @@
 Welcome to the Slacks-LottoEvent wiki!
 
-## Meet the team:
+## The Team:
 | Name              | Github Username  |
 | ----------------- | ---------------- |
 | Daniel Cui        | YuHuaiCui        |
