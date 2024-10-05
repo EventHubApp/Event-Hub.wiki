@@ -91,12 +91,10 @@
 |Connects to the Firebase database|EventDB|
 
 ## EventListActivity
-|Responsibilities                 |Collaborators                     |
-|-------------------------------|-----------------------------|
-|Displays the list of events a given user can sign up for|EventDB|
-|Allows the user to go to EventInformationActivity upon input||
-|Allows the user to go to the Event
-	
+| Responsibilities                                             | Collaborators |
+| ------------------------------------------------------------ | ------------- |
+| Displays the list of events a given user can sign up for     | EventDB       |
+| Allows the user to go to EventInformationActivity upon input |               |
 
 
 
