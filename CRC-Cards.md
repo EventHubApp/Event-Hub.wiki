@@ -25,8 +25,6 @@
 | Adds/Updates/Deletes the invites the user has          |                    |
 | Adds/Updates/Deletes the events the user organizes     |                    |
 
-
-
 ## UserDB
 |Responsibilities                 |Collaborators                     |
 |-------------------------------|-----------------------------|
@@ -55,6 +53,10 @@
 ## UserProfileActivity
 | Responsibilities | Collaborators |
 | ---------------- | ------------- |
+
+## UserNotificationsActivity
+| Responsibilities | Collaborators |
+| ---------------- | ------------- |
 # Event
 
 ## Event
@@ -67,6 +69,7 @@
 | Stores the location of the event                             |               |
 | Stores the time of the event                                 |               |
 | Stores the event poster image                                |               |
+| Stores the QR code for the event                             |               |
 
 ## EventController
 | Responsibilities                                 | Collaborators  |
@@ -104,9 +107,9 @@
 | --------------------------------------------------------------------- | ------------------------- |
 | Allows the user to scan an QR code to view information about an event | EventsUpcomingActivity    |
 | Ability to go back to the EventsUpcomingActivity                      | UserProfileActivity       |
-| Ability to go to the MyEventsActivity                                 | UserNotificationsActivity |
+| Ability to go to the EventList                                        | UserNotificationsActivity |
 | Ability to go to the UserProfileActivity                              | EventsController          |
-| Ability to go to the UserNotificationsActivity                        |                           |
+| Ability to go to the UserNotificationsActivity                        | EventListActivity         |
 
 ## EventInformationActivity
 | Responsibilities                                      | Collaborators             |
@@ -115,10 +118,44 @@
 | Able to go back to the EventsUpcomingActivity         | EventsController          |
 | Able to sign up for the event viewed                  | UserProfileActivity       |
 | Ability to go to the MyEventsActivity                 | UserNotificationsActivity |
-| Ability to go to the UserProfileActivity              |                           |
+| Ability to go to the UserProfileActivity              | EventListActivity         |
 | Ability to go to the UserNotificationsActivity        |                           |
 | Shows the EventSignUpFragment to confirm registration |                           |
 
+## EventListActivity
+| Responsibilities                                                 | Collaborators             |
+| ---------------------------------------------------------------- | ------------------------- |
+| Displays a list of events the user has signed up for             | UserController            |
+| Ability to leave the waitlist                                    | EventController           |
+| Ability to go to the UserNotificationsActivity                   | UserProfileActivity       |
+| Ability to go to the UserProfileActivity                         | UserNotificationsActivity |
+| Ability to go to EventUpcomingActivity                           | EventUpcomingActivity     |
+| Ability to go to EventManageActivity if the user is an organizer | EventManageActivity       |
+
+## EventManageActivity
+| Responsibilities                                                   | Collaborators            |
+| ------------------------------------------------------------------ | ------------------------ |
+| Displays a list of events the user has createad                    | UserController           |
+| Ability to go to EventCreateActivity                               | EventController          |
+| Ability to go to UserNotificationsActivity                         | UserNotificationActivity |
+| Ability to go to UserProfileActivity                               | UserProfileActivity      |
+| Ability to go to EventUpcomingActivity                             | EventUpcomingActivity    |
+| Ability to go to EventListActivity                                 | EventListActivity        |
+| Ability to go to EventInformationActivity for an event they manage | EventInformationActivity |
+
+## EventCreateActivity
+| Responsibilities                          | Collaborators            |
+| ----------------------------------------- | ------------------------ |
+| Creates an event with input from the user | UserController           |
+| Ability to go back to the previous page   | EventController          |
+| Ability to go to UserNotificationActivity | UserNotificationActivity |
+| Ability to go to UserProfileActivity      | UserProfileActivity      |
+| Ability to go to EventUpcomingActivity    | EventUpcomingActivity    |
+
 ## EventSignUpFragment
-| Responsibilities                                      | Collaborators             |
-| ----------------------------------------------------- | ------------------------- |
+| Responsibilities                               | Collaborators   |
+| ---------------------------------------------- | --------------- |
+| Confirmation of user event sign up             | EventController |
+| Displays the details of the event confirmed    |                 |
+| Able to cancel and return to the previous page |                 |
+
