@@ -1,29 +1,22 @@
 # User
 
 ## User
-|Responsibilities                 |Collaborators                     |
-|-------------------------------|-----------------------------|
-|Stores the user email     |         |
-|Stores the user phone number |  |
-|Stores the user's name||
-|Stores the user's unique username | |
-|Stores the user password||
-|Stores the user role||
-|Stores the profile picture||
-|Stores the list of events the user have signed up for||
-|Stores the list of invites the user has|
-|Stores the events the user are organizing||
+| Responsibilities                                    | Collaborators |
+| --------------------------------------------------- | ------------- |
+| Stores the user's unique userID that we generate    |               |
+| Stores the user's unique device                     |               |
+| Stores the user's name                              |               |
+| Stores the user's email                             |               |
+| Stores the user's phone number (Which may be empty) |               |
+| Stores the profile picture                          |               |
 
 ## UserController
 | Responsibilities                                       | Collaborators      |
 | ------------------------------------------------------ | ------------------ |
 | Add/Delete users and update the database               | User               |
 | Creates an user with the appropriate details           | UserDB             |
-| Checks if the sign-in information matches with an user | UserSignInActivity |
-| Updates appropriate user information                   | UserSignUpActivity |
-| Adds/Deletes the events the user have signed up for    |                    |
-| Adds/Updates/Deletes the invites the user has          |                    |
-| Adds/Updates/Deletes the events the user organizes     |                    |
+| Checks if the sign-in information matches with an user | UserSignUpActivity |
+| Updates appropriate user information                   |                    |
 
 ## UserDB
 |Responsibilities                 |Collaborators                     |
@@ -37,26 +30,110 @@
 |-------------------------------|-----------------------------|
 |Connects to the Firebase database|UserDB|
 
-## UserSignInActivity
-| Responsibilities                                             | Collaborators      |
-| ------------------------------------------------------------ | ------------------ |
-| Asks for the username                                        | User               |
-| Asks for the user password                                   | UserSignUpActivity |
-| Button to confirm sign in                                    |                    |
-| Has an interactive element that can switch to SignUpActivity |                    |
-
 ## UserSignUpActivity
-| Responsibilities                           | Collaborators      |
-| ------------------------------------------ | ------------------ |
-| Asks for the username they would like      | User               |
-| Asks for the user password they would like | UserSignInActivity |
+| Responsibilities                           | Collaborators |
+| ------------------------------------------ | ------------- |
+| Gets the name of the user                  | User          |
+| Gets the email of the user                 | UserDB        |
+| Gets the optional phone number of the user |               |
+| Gets the unique device ID of the user      |               |
+
 ## UserProfileActivity
-| Responsibilities | Collaborators |
-| ---------------- | ------------- |
+| Responsibilities                                       | Collaborators |
+| ------------------------------------------------------ | ------------- |
+| Displays the details of the user such                  |               |
+| Allows the editing of the user's details               |               |
+| Allows the user to opt in for notifications from Admin |               |
 
 ## UserNotificationsActivity
 | Responsibilities | Collaborators |
 | ---------------- | ------------- |
+# Entrant
+## Entrant
+| Responsibilities                                                   | Collaborators |
+| ------------------------------------------------------------------ | ------------- |
+| Stores the list of events the entrant have joined the waitlist for | User          |
+| Stores the list of events the entrant have signed up for           |               |
+| Contains the user data of the entrant                              |               |
+## EntrantController
+| Responsibilities                                                    | Collaborators |
+| ------------------------------------------------------------------- | ------------- |
+| Adds/Deletes the entrants and update the database                   | Entrant       |
+| Updates the list of events the entrant have joined the waitlist for | EntrantDB     |
+| Updates the list of events the entrant have signed up for           |               |
+| Gets entrants from the database                                     |               |
+## EntrantDB
+| Responsibilities                            | Collaborators      |
+| ------------------------------------------- | ------------------ |
+| Stores the entrant in the Firebase database | Entrant            |
+| Updates entrants in the database            | EntrantDBConnector |
+| Deletes entrants in the database            |                    |
+## EntrantDBConnector
+| Responsibilities                  | Collaborators |
+| --------------------------------- | ------------- |
+| Connects to the Firebase database | EntrantDB     |
+# Organizer
+## Organizer
+| Responsibilities                                | Collaborators     |
+| ----------------------------------------------- | ----------------- |
+| Stores the organizer's facility                 | User              |
+| Stores the events that the organizer is hosting | OrganizerFacility |
+| Contains the user data of the organizer         |                   |
+## OrganizerFacility
+| Responsibilities                   | Collaborators |
+| ---------------------------------- | ------------- |
+| Stores the data of the facility    | Organizer     |
+| Stores who the facility belongs to |               |
+## OrganizerController
+| Responsibilities                                 | Collaborators     |
+| ------------------------------------------------ | ----------------- |
+| Adds/Deletes organizers and updates the database | Oragnizer         |
+| Adds/Deletes an facility to an organizer         | OrganizerFacility |
+| Adds events to the orgranizer event list         | OrganizerDB       |
+| Deletes events from the organizer event list     | EventController   |
+| Modifies events from the organizer event list    |                   |
+| Gets organizers from the database                |                   |
+## OrganizerDB
+| Responsibilities                           | Collaborators        |
+| ------------------------------------------ | -------------------- |
+| Stores organizers in the Firebase database | OrganizerDBConnector |
+| Updates organizers in the database         | Organizer            |
+| Deletes organizers in the database         |                      |
+## OrganizerDBConnector
+| Responsibilities                  | Collaborators |
+| --------------------------------- | ------------- |
+| Connects to the Firebase database | OrganizerDB   |
+# Admin
+## Admin
+| Responsibilities                    | Collaborators |
+| ----------------------------------- | ------------- |
+| Contains the user data of the admin | User          |
+## AdminController
+| Responsibilities                   | Collaborators |
+| ---------------------------------- | ------------- |
+| Updates admin data in the database | Admin         |
+|                                    | AdminDB       |
+## AdminDB
+| Responsibilities               | Collaborators |
+| ------------------------------ | ------------- |
+| Updates admins in the database | Admin         |
+## AdminDBConnector
+| Responsibilities                  | Collaborators |     |
+| --------------------------------- | ------------- | --- |
+| Connects to the Firebase database | AdminDB       |     |
+## AdminFacilityActivity
+| Responsibilities                                                                                | Collaborators       |
+| ----------------------------------------------------------------------------------------------- | ------------------- |
+| Display a list of all facilities                                                                | OrganizerController |
+| Ability to select facilities that the admin would like to delete                                | EntrantController   |
+| Confirm deletion of selected facilities                                                         |                     |
+| Notify entrants and organizers of deletion with another dialog box showing successful deletions |                     |
+## AdminEventsActivity
+| Responsibilities                 | Collaborators |
+| -------------------------------- | ------------- |
+| Displays a list of all events    |               |
+| Ability to search through events |               |
+| Ability to order events          |               |
 # Event
 
 ## Event
