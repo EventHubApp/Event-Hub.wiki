@@ -126,14 +126,29 @@
 | ----------------------------------------------------------------------------------------------- | ------------------- |
 | Display a list of all facilities                                                                | OrganizerController |
 | Ability to select facilities that the admin would like to delete                                | EntrantController   |
-| Confirm deletion of selected facilities                                                         |                     |
-| Notify entrants and organizers of deletion with another dialog box showing successful deletions |                     |
+| Confirm deletion of selected facilities                                                         | EventController     |
+| Notify entrants and organizers of deletion with another dialog box showing successful deletions | AdminEventActivity  |
+| Ability to go to AdminEventsActivity                                                            |                     |
+| Ability to go to AdminImagesActivity                                                            |                     |
+| Ability to go to AdminProfilesActivity                                                          |                     |
+| Ability to exist admin mode and enter entrant/organizer mode                                    |                     |
 ## AdminEventsActivity
-| Responsibilities                 | Collaborators |
-| -------------------------------- | ------------- |
-| Displays a list of all events    |               |
-| Ability to search through events |               |
-| Ability to order events          |               |
+| Responsibilities                                             | Collaborators             |
+| ------------------------------------------------------------ | ------------------------- |
+| Displays a list of all events                                | OrganizerController       |
+| Ability to search through events                             | EntrantController         |
+| Ability to sort the list of events                           | EventController           |
+| Able to go to AdminEventDetailsActivity for any event        | AdminEventDetailsActivity |
+| Ability to go to AdminFacilitiesActivity                     | AdminImagesActivity       |
+| Ability to go to AdminImagesActivity                         | AdminProfilesActivity     |
+| Ability to go to AdminProfilesActivity                       |                           |
+| Ability to exist admin mode and enter entrant/organizer mode |                           |
+## AdminEventDetailsActivity
+| Responsibilities             | Collaborators |
+| ---------------------------- | ------------- |
+| View the details of an event |               |
+
+
 # Event
 
 ## Event
