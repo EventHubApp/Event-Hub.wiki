@@ -11,7 +11,9 @@ Welcome to the Slacks-LottoEvent wiki!
 | Divya Prasad      | DivyaPrasad05    |
 ## Project Components
 - [[CRC Cards]]
-
+## Meetings
+- Meeting Minutes 1 - Oct 1 - 2024
+- Meeting Minutes 2 - Oct 8 - 2024
 ## Project Progression
 - Part 1:
 	- Gathering of members
