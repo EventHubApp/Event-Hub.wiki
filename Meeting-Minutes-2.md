@@ -1,7 +1,7 @@
 ## Attendance
 - [x] Daniel
 - [x] Leyla
-- [] Peter
+- [ ] Peter
 - [x] Sohana
 - [x] Jonathan
 - [x] Divya
