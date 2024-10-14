@@ -7,12 +7,12 @@
 - [x] Divya
 
 ## Questions:
--No login for User/Organizer 
--Take a look at what we have and give feedback
--Look over some of the backlog to see if we did it properly
--Ask about red and blue outlined on google docs
--Sprints? How long would they be?
--How does every other meeting after thus work?
+- No login for User/Organizer 
+- Take a look at what we have and give feedback
+- Look over some of the backlog to see if we did it properly
+- Ask about red and blue outlined on google docs
+- Sprints? How long would they be?
+- How does every other meeting after thus work?
 ## What Everybody Has Been Working On:
 Leyla:
 Working on: UI Design for some of the User Stories, Product Backlog 
