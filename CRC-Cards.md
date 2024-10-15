@@ -41,7 +41,7 @@
 ## UserProfileActivity
 | Responsibilities                                       | Collaborators   |
 | ------------------------------------------------------ | --------------- |
-| Displays the details of the user such                  | UserController  |
+| Displays the details of the user                       | UserController  |
 | Allows the editing of the user's details               | EventController |
 | Allows the user to opt in for notifications from Admin |                 |
 | Displays all notifications the user has                |                 |
