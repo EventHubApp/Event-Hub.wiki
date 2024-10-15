@@ -16,7 +16,7 @@ Welcome to the Slacks-LottoEvent wiki!
 - [[Meeting Minutes 2]]
 ## Project Progression
 - Part 1:
-        - [Meeting Notes](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Meeting-Minutes-1)
+* - [Meeting Notes](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Meeting-Minutes-1)
 	- Gathering of members
 	- Creation of Github organization, and Discord server for ease of communication.
 	- [Test repository for Github setup](https://github.com/CMPUT301F24slacks/slacks)
