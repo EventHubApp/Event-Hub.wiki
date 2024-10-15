@@ -24,3 +24,4 @@ Welcome to the Slacks-LottoEvent wiki!
 	- [Meeting Notes](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Meeting-Minutes-2)
 	- [[CRC Cards]]
 	- [[Part 2 - Storyboard]]
+	- [Project Backlog/Kanban Board](https://github.com/orgs/CMPUT301F24slacks/projects/3)
