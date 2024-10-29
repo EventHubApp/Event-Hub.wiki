@@ -9,8 +9,6 @@ Welcome to the Slacks-LottoEvent wiki!
 | Peter Davidson    | pmaxwell123      |
 | Sohana Dhinsa     | sdhinsa11        |
 | Divya Prasad      | DivyaPrasad05    |
-## Project Components
-- [[CRC Cards]]
 ## Meetings
 - [[Meeting Minutes 1]]
 - [[Meeting Minutes 2]]
