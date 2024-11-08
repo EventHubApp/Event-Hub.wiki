@@ -6,7 +6,7 @@ Backlog:
 ## Backlog Items by User Story ID
 
 - [x] **US 01.01.01** - Risk Level: High, Story Points: 1
-- [] **US 01.01.02** - Risk Level: High, Story Points: 1
+- [ ] **US 01.01.02** - Risk Level: High, Story Points: 1
 - [x] **US 01.02.01** - Risk Level: High, Story Points: 1
 - [ ] **US 01.02.02** - Risk Level: Medium, Story Points: 1
 - [ ] **US 01.02.03** - Risk Level: High, Story Points: 1
