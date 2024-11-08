@@ -22,3 +22,5 @@ Welcome to the Slacks-LottoEvent wiki!
 	- [[Part 2: CRC Cards]]
 	- [[Part 2: Storyboard]]
 	- [Project Backlog/Kanban Board](https://github.com/orgs/CMPUT301F24slacks/projects/3)
+- Part 3:
+        
