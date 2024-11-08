@@ -7,7 +7,7 @@ Backlog:
 
 - [ ] **US 01.01.01** - Risk Level: High, Story Points: 1
 - [ ] **US 01.01.02** - Risk Level: High, Story Points: 1
-- [ ] **US 01.02.01** - Risk Level: High, Story Points: 1
+- [x] **US 01.02.01** - Risk Level: High, Story Points: 1
 - [ ] **US 01.02.02** - Risk Level: Medium, Story Points: 1
 - [ ] **US 01.02.03** - Risk Level: High, Story Points: 1
 - [ ] **US 01.03.01** - Risk Level: Medium, Story Points: 4
@@ -21,7 +21,7 @@ Backlog:
 - [ ] **US 01.05.03** - Risk Level: High, Story Points: 1
 - [ ] **US 01.06.01** - Risk Level: High, Story Points: 2
 - [ ] **US 01.06.02** - Risk Level: High, Story Points: 1
-- [ ] **US 01.07.01** - Risk Level: High, Story Points: 2
+- [x] **US 01.07.01** - Risk Level: High, Story Points: 2
 - [ ] **US 01.08.01** - Risk Level: Medium, Story Points: 2
 
 - [ ] **US 02.01.01** - Risk Level: High, Story Points: 6
@@ -31,7 +31,7 @@ Backlog:
 - [ ] **US 02.02.03** - Risk Level: High, Story Points: 3
 - [ ] **US 02.04.01** - Risk Level: Medium, Story Points: 5
 - [ ] **US 02.05.01** - Risk Level: High, Story Points: 1
-- [ ] **US 02.05.02** - Risk Level: Medium, Story Points: 5
+- [x] **US 02.05.02** - Risk Level: Medium, Story Points: 5
 - [ ] **US 02.06.01** - Risk Level: High, Story Points: 2
 - [ ] **US 02.06.02** - Risk Level: High, Story Points: 1
 - [ ] **US 02.06.03** - Risk Level: High, Story Points: 1
@@ -47,20 +47,20 @@ Backlog:
 Sprint Goals:
 
 - [ ] Set up the classes (as best we can)  
-- [ ] Set up Firebase  
-- [ ] Have basic classes set up so people can start working from them  
-- [ ] Start working on issues and try to finish ones you can    
-- If come into trouble ask for help from group, TA’s
+- [x] Set up Firebase  
+- [x] Have basic classes set up so people can start working from them  
+- [x] Start working on issues and try to finish ones you can    
+
 
 General goals:
 
 - Figure out what we wanted to complete for all sprints  
-- [x] ~~Create the classes (ie, entrant, organizer, admin)~~  
+- [x] Create the classes (ie, entrant, organizer, admin)
 - [ ] Signing up for an event   
 - [ ] Creating an event   
 - [ ] Create a Facility   
-- [x] ~~Set Up Fire Base~~  
-- [x] ~~Sign Up Page~~
+- [x] ~~Set Up Fire Base  
+- [x] ~~Sign Up Page
 
 \*\*Re-evaluate in a week\*\*
 
