@@ -1,33 +1,48 @@
 **Third Week Sprint**  
 Backlog:
+# Project Part 3 (Halfway Checkpoint) Backlog
 
-- [x] ~~US 01.01.01~~  
-- [x] ~~US 01.02.01~~  
-- [ ] US 01.04.01  
-- [ ] US 01.04.02  
-- [x] ~~US 01.04.03~~  
-- [x] ~~US 01.05.02~~  
-- [x] ~~US 01.05.03~~  
-- [x] ~~US 01.06.01~~  
-- [x] ~~US 01.06.02~~  
-- [x] ~~US 01.07.01~~  
-- [x] ~~US 01.08.01~~  
-- [x] ~~US 02.01.01~~   
-- [x] ~~US 02.01.02~~  
-- [x] ~~US 02.01.03~~  
-- [x] ~~US 02.02.01~~  
-- [x] ~~US 02.02.03~~  
-- [x] ~~US 02.03.01~~  
-- [ ] US 02.04.01  
-- [ ] US 02.05.01  
-- [x] ~~US 02.05.02~~  
-- [x] ~~US 02.06.01~~  
-- [x] ~~US 02.06.02~~  
-- [x] ~~US 02.06.03~~  
-- [ ] US 02.06.04  
-- [ ] US 02.07.01  
-- [ ] US 02.07.02  
-- [ ] US 02.07.03
+## Backlog Items by User Story ID
+
+- [ ] **US 01.01.01** - Risk Level: High, Story Points: 1
+- [ ] **US 01.01.02** - Risk Level: High, Story Points: 1
+- [ ] **US 01.02.01** - Risk Level: High, Story Points: 1
+- [ ] **US 01.02.02** - Risk Level: Medium, Story Points: 1
+- [ ] **US 01.02.03** - Risk Level: High, Story Points: 1
+- [ ] **US 01.03.01** - Risk Level: Medium, Story Points: 4
+- [ ] **US 01.03.02** - Risk Level: Low, Story Points: 3
+- [ ] **US 01.03.03** - Risk Level: Low, Story Points: 5
+- [ ] **US 01.04.01** - Risk Level: High, Story Points: 3
+- [ ] **US 01.04.02** - Risk Level: High, Story Points: 2
+- [ ] **US 01.04.03** - Risk Level: High, Story Points: 3
+- [ ] **US 01.05.01** - Risk Level: High, Story Points: 2
+- [ ] **US 01.05.02** - Risk Level: High, Story Points: 1
+- [ ] **US 01.05.03** - Risk Level: High, Story Points: 1
+- [ ] **US 01.06.01** - Risk Level: High, Story Points: 2
+- [ ] **US 01.06.02** - Risk Level: High, Story Points: 1
+- [ ] **US 01.07.01** - Risk Level: High, Story Points: 2
+- [ ] **US 01.08.01** - Risk Level: Medium, Story Points: 2
+
+- [ ] **US 02.01.01** - Risk Level: High, Story Points: 6
+- [ ] **US 02.01.02** - Risk Level: High, Story Points: 1
+- [ ] **US 02.01.03** - Risk Level: Medium, Story Points: 1
+- [ ] **US 02.02.01** - Risk Level: High, Story Points: 1
+- [ ] **US 02.02.03** - Risk Level: High, Story Points: 3
+- [ ] **US 02.04.01** - Risk Level: Medium, Story Points: 5
+- [ ] **US 02.05.01** - Risk Level: High, Story Points: 1
+- [ ] **US 02.05.02** - Risk Level: Medium, Story Points: 5
+- [ ] **US 02.06.01** - Risk Level: High, Story Points: 2
+- [ ] **US 02.06.02** - Risk Level: High, Story Points: 1
+- [ ] **US 02.06.03** - Risk Level: High, Story Points: 1
+- [ ] **US 02.06.04** - Risk Level: Medium, Story Points: 3
+- [ ] **US 02.07.01** - Risk Level: Medium, Story Points: 2
+- [ ] **US 02.07.02** - Risk Level: Medium, Story Points: 1
+- [ ] **US 02.07.03** - Risk Level: High, Story Points: 3
+
+- [ ] **US 03.01.01** - Risk Level: Medium, Story Points: 7
+- [ ] **US 03.02.01** - Risk Level: High, Story Points: 1
+- [ ] **US 03.03.01** - Risk Level: Medium, Story Points: 2
+
 
 Last Sprint Goal:
 
