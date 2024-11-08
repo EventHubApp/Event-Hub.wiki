@@ -1,4 +1,20 @@
-Here are the updated CRC cards with all attributes and functions associated with the class, excluding Android-related ones:
+---
+
+# Activity
+
+## MainActivity
+| Responsibilities                                                                                         | Collaborators         |
+| -------------------------------------------------------------------------------------------------------- | --------------------- |
+| Displays a splash screen as the first activity when the app is launched.                                | `EventsHomeActivity`  |
+| Initializes user information in shared preferences if it does not already exist (e.g., `isSignedUp`).   | `SharedPreferences`   |
+| Delays navigation to the home screen (`EventsHomeActivity`) for 2 seconds using a handler.               |                       |
+| Ensures `MainActivity` is closed after navigating to prevent users from returning to it.                 |                       |
+
+**Attributes**:
+- None
+
+**Methods**:
+- `onCreate(Bundle savedInstanceState)`: Initializes the splash screen, checks shared preferences, and sets up a delay to navigate to the next activity.
 
 ---
 
@@ -187,24 +203,6 @@ Here are the updated CRC cards with all attributes and functions associated with
 - `String postalCode`
 - `String organizerId`
 - `String deviceId`
-
----
-
-# Activity
-
-## MainActivity
-| Responsibilities                                                                                         | Collaborators         |
-| -------------------------------------------------------------------------------------------------------- | --------------------- |
-| Displays a splash screen as the first activity when the app is launched.                                | `EventsHomeActivity`  |
-| Initializes user information in shared preferences if it does not already exist (e.g., `isSignedUp`).   | `SharedPreferences`   |
-| Delays navigation to the home screen (`EventsHomeActivity`) for 2 seconds using a handler.               |                       |
-| Ensures `MainActivity` is closed after navigating to prevent users from returning to it.                 |                       |
-
-**Attributes**:
-- None
-
-**Methods**:
-- `onCreate(Bundle savedInstanceState)`: Initializes the splash screen, checks shared preferences, and sets up a delay to navigate to the next activity.
 
 ---
 
