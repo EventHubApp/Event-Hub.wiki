@@ -18,6 +18,37 @@
 
 ---
 
+## OrganizerEventDetailsActivity
+
+| **Responsibilities**                                                                                              | **Collaborators**               |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Displays detailed information about an event for the organizer, such as name, date, location, description, and capacity details. | `FirebaseFirestore`, `Event`    |
+| Retrieves and displays event data from Firestore using the event ID.                                              | Firestore `events` collection    |
+| Allows navigation to a notifications screen (`OrganizerNotifications`) to view entrant details.                   | `OrganizerNotifications`         |
+| Provides UI elements for editing the event (functionality to be implemented).                                     | None                             |
+| Navigates back to the previous screen via the back button.                                                        | None                             |
+
+### **Attributes**
+- `ActivityOrganizerEventDetailsBinding binding`: Binds the UI components to the activity.
+- `DocumentSnapshot document`: Holds the Firestore document for the current event.
+- `String location`: The location of the event.
+- `String date`: The date of the event.
+- `String eventName`: The name of the event.
+- `String time`: The time of the event.
+- `Boolean usesGeolocation`: Indicates if the event uses geolocation.
+- `String description`: The description of the event.
+- `FirebaseFirestore db`: Firestore database instance.
+- `String qrCodeValue`: The unique identifier for the event, obtained from the intent.
+- `String deviceId`: The unique device ID of the organizer (retrieved using `Settings.Secure`).
+
+### **Methods**
+- `void onCreate(Bundle savedInstanceState)`: Initializes the activity, retrieves event data from Firestore, and populates UI elements with the event's details.
+- `void onBackPressed()`: Handles the back button action to navigate to the previous screen.
+- **Future Implementation Placeholder**: A method for editing the event (linked to `editEventButton` but not yet implemented).
+- `void navigateToOrganizerNotifications()`: Opens the `OrganizerNotifications` activity with the current event's ID. (Linked to `entrantListButton`).
+
+---
+
 # Entrant
 
 ## Entrant
@@ -240,6 +271,50 @@
 
 ---
 
+## OrganizerCancelledFragment
+
+| **Responsibilities**                                                                                         | **Collaborators**             |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------- |
+| Displays a list of entrants who have cancelled their participation in a specific event.                     | `Event`, `EntrantListsArrayAdapter` |
+| Retrieves and processes the list of cancelled entrants from Firestore based on their device IDs.             | `FirebaseFirestore`           |
+| Populates a `ListView` with the names of entrants who cancelled.                                             | `profiles` Firestore Collection |
+
+### **Attributes**
+- `ListView listViewEntrantsCancelled`: Displays the list of entrants who cancelled.
+- `Event event`: The event for which the cancelled entrants are displayed.
+- `FirebaseFirestore db`: Instance to interact with Firestore.
+- `String ARG_EVENT`: Key to pass the event object to the fragment.
+
+### **Methods**
+- `OrganizerCancelledFragment()`: Default constructor for the fragment.
+- `static OrganizerCancelledFragment newInstance(Event event)`: Factory method to create a new instance of the fragment with the event data.
+- `void onCreate(Bundle savedInstanceState)`: Initializes the fragment and retrieves the passed event data.
+- `View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)`: Sets up the UI, queries Firestore for entrant names, and updates the `ListView` with the retrieved data.
+
+---
+
+## OrganizerEnrolledFragment
+
+| **Responsibilities**                                                                                         | **Collaborators**             |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------- |
+| Displays a list of entrants who are enrolled as finalists in a specific event.                              | `Event`, `EntrantListsArrayAdapter` |
+| Retrieves and processes the list of enrolled finalists from Firestore based on their device IDs.             | `FirebaseFirestore`           |
+| Populates a `ListView` with the names of entrants who are enrolled as finalists.                             | `profiles` Firestore Collection |
+
+### **Attributes**
+- `ListView listViewEntrantsEnrolled`: Displays the list of enrolled entrants.
+- `Event event`: The event for which the enrolled entrants are displayed.
+- `FirebaseFirestore db`: Instance to interact with Firestore.
+- `String ARG_EVENT`: Key to pass the event object to the fragment.
+
+### **Methods**
+- `OrganizerEnrolledFragment()`: Default constructor for the fragment.
+- `static OrganizerEnrolledFragment newInstance(Event event)`: Factory method to create a new instance of the fragment with the event data.
+- `void onCreate(Bundle savedInstanceState)`: Initializes the fragment and retrieves the passed event data.
+- `View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)`: Sets up the UI, queries Firestore for finalist names, and updates the `ListView` with the retrieved data.
+
+---
+
 # Organizer
 
 ## Organizer
@@ -258,5 +333,92 @@
 - `String getFacilityId()`: Returns the facility ID associated with the organizer.
 - `void setFacilityId(String facilityId)`: Sets the facility ID for the organizer.
 - `ArrayList<String> getEvents()`: Returns the list of event IDs managed by the organizer.
+
+---
+
+## OrganizerEventArrayAdapter
+
+| **Responsibilities**                                                                                                   | **Collaborators**               |
+| ---------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Custom `ArrayAdapter` to display and manage events in the Organizer's Events activity.                                | `Event`, `FirebaseFirestore`     |
+| Displays event details such as name, date, time, address, description, and QR code.                                    | `BitMatrix`, `BarcodeEncoder`    |
+| Provides a button to navigate to the Organizer Event Details activity.                                                 | `OrganizerEventDetailsActivity`  |
+| Allows the organizer to select entrants for a lottery based on available slots.                                        | `FirebaseFirestore`, `Entrant`   |
+| Retrieves facility details from Firestore and displays the associated address for each event.                          | Firestore `facilities` collection |
+
+### **Attributes**
+- `Context context`: The current context of the activity.
+- `ArrayList<Event> events`: The list of events managed by the organizer.
+- `FirebaseFirestore db`: Firestore database instance for retrieving and updating data.
+- `CollectionReference facilitiesRef`: Firestore reference for facilities collection.
+- `CollectionReference organizersRef`: Firestore reference for organizers collection.
+- `CollectionReference eventsRef`: Firestore reference for events collection.
+- `DocumentReference entrantsRef`: Firestore reference for entrants collection.
+
+### **Methods**
+- `OrganizerEventArrayAdapter(Context context, ArrayList<Event> events)`: Constructor to initialize the adapter with context and event data.
+- `View getView(int position, View convertView, ViewGroup parent)`: Inflates and populates the custom layout with event details, including QR code and facility address.
+- `BitMatrix deserializeBitMatrix(String data)`: Deserializes a string representation of a QR code into a `BitMatrix`.
+- `void selectEntrantsForLottery(String eventID)`: Handles the selection of entrants for the lottery, updating Firestore with selected and unselected entrants.
+
+---
+
+## **OrganizerInvitedFragment**
+
+| **Responsibilities**                                                                                          | **Collaborators**         |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| Displays a list of entrants who have been invited to an event.                                                | `Event`, `EntrantListsArrayAdapter` |
+| Retrieves and displays the names of invited entrants from Firestore based on their device IDs.                | `FirebaseFirestore`        |
+| Uses a `ListView` to display the names of the invited entrants.                                               | Android UI                |
+
+---
+
+### **Attributes**
+- `ListView listViewEntrantsInvited`: The `ListView` used to display the list of invited entrants.
+- `Event event`: The event object passed to the fragment, containing the details of the current event.
+- `FirebaseFirestore db`: Firestore instance used to fetch entrant data.
+- `static final String ARG_EVENT`: Key for passing the event object as an argument to the fragment.
+
+---
+
+### **Methods**
+
+#### **`OrganizerInvitedFragment` Constructor**
+- **Description**: Default constructor for the fragment.
+- **Parameters**: None.
+- **Returns**: None.
+
+---
+
+#### **`OrganizerInvitedFragment newInstance(Event event)`**
+- **Description**: Factory method to create a new instance of the fragment with the provided event.
+- **Parameters**:
+  - `Event event`: The event object for which the fragment is displaying invited entrants.
+- **Returns**: A new `OrganizerInvitedFragment` instance.
+
+---
+
+#### **`void onCreate(Bundle savedInstanceState)`**
+- **Description**: Initializes the Firestore instance and retrieves the event passed as an argument.
+- **Parameters**:
+  - `Bundle savedInstanceState`: The saved instance state of the fragment.
+- **Returns**: None.
+
+---
+
+#### **`View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)`**
+- **Description**: Inflates the layout for the fragment, sets up the `ListView`, and queries Firestore for the invited entrants.
+- **Parameters**:
+  - `LayoutInflater inflater`: Used to inflate the fragment's view.
+  - `ViewGroup container`: The parent container for the fragment's UI.
+  - `Bundle savedInstanceState`: The saved instance state of the fragment.
+- **Returns**: The inflated `View` for the fragment.
+
+---
+
+### **Firestore Query Logic**
+1. Retrieves the list of device IDs for the invited entrants from the `Event` object (`event.getSelected()`).
+2. Queries the `profiles` collection in Firestore to get the names associated with the device IDs.
+3. Populates the `EntrantListsArrayAdapter` with the retrieved names and updates the `ListView`.
 
 ---
