@@ -315,6 +315,57 @@
 
 ---
 
+## **OrganizerInvitedFragment**
+
+| **Responsibilities**                                                                                          | **Collaborators**              |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Displays a list of entrants who have been invited to an event.                                                | `Event`, `EntrantListsArrayAdapter` |
+| Retrieves and displays the names of invited entrants from Firestore based on their device IDs.                | `FirebaseFirestore`             |
+| Uses a `ListView` to display the names of the invited entrants.                                               | Android UI                     |
+
+### **Attributes**
+- `ListView listViewEntrantsInvited`: Displays the invited entrants.
+- `Event event`: The current event containing the list of invited entrants.
+- `FirebaseFirestore db`: Firestore instance for querying entrant data.
+- `static final String ARG_EVENT`: Key for passing the event object as an argument.
+
+### **Methods**
+- `static OrganizerInvitedFragment newInstance(Event event)`: Factory method for creating a new instance of the fragment with the provided event object.
+- `void onCreate(Bundle savedInstanceState)`: Initializes the fragment, retrieves Firestore instance, and sets the event object from arguments.
+- `View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)`: 
+  - Inflates the fragment's layout. 
+  - Initializes the `ListView`. 
+  - Queries Firestore for the invited entrants. 
+  - Updates the adapter with retrieved entrant names.
+
+---
+
+## **OrganizerWaitlistFragment**
+
+| **Responsibilities**                                                                                           | **Collaborators**         |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| Displays a list of entrants currently on the waitlist for a specific event.                                   | `FirebaseFirestore`, `Event` |
+| Retrieves and displays entrant names from the Firestore database using their device IDs from the event's waitlist. | Firestore `profiles` collection |
+| Uses `EntrantListsArrayAdapter` to populate the list view with entrant data.                                  | `EntrantListsArrayAdapter` |
+
+### **Attributes**
+- `ListView listViewEntrantsWaitlisted`: The `ListView` for displaying the waitlisted entrants.
+- `Event event`: The current event whose waitlisted entrants are being displayed.
+- `FirebaseFirestore db`: Firestore instance for querying entrant profiles.
+- `String ARG_EVENT`: Key used to pass the `Event` object as an argument to the fragment.
+
+### **Methods**
+- `OrganizerWaitlistFragment()`: Default constructor for the fragment.
+- `static OrganizerWaitlistFragment newInstance(Event event)`: Factory method for creating a new instance of the fragment, passing the `Event` object as an argument.
+- `void onCreate(Bundle savedInstanceState)`: Initializes the fragment and retrieves the `Event` object from the arguments.
+- `View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)`: Inflates the fragment layout, initializes the `ListView`, retrieves entrant profiles from Firestore, and populates the list view with entrant names.  
+  - **Key Steps**:
+    1. Retrieves the list of device IDs from the `Event`'s waitlisted field.
+    2. Queries Firestore's `profiles` collection for each device ID to fetch entrant names.
+    3. Updates the `EntrantListsArrayAdapter` with the retrieved names.
+
+---
+
 # Organizer
 
 ## Organizer
@@ -363,62 +414,69 @@
 
 ---
 
-## **OrganizerInvitedFragment**
+## **OrganizerNotifications**
 
-| **Responsibilities**                                                                                          | **Collaborators**         |
-| ------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Displays a list of entrants who have been invited to an event.                                                | `Event`, `EntrantListsArrayAdapter` |
-| Retrieves and displays the names of invited entrants from Firestore based on their device IDs.                | `FirebaseFirestore`        |
-| Uses a `ListView` to display the names of the invited entrants.                                               | Android UI                |
-
----
+| **Responsibilities**                                                                                          | **Collaborators**                        |
+| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Displays notifications for the organizer to view users categorized as waitlisted, invited, cancelled, and enrolled for a specific event. | `FirebaseFirestore`, `Event`, `Fragment` |
+| Retrieves event details from Firestore using the provided event ID.                                           | Firestore `events` collection            |
+| Manages navigation between fragments (`OrganizerWaitlistFragment`, `OrganizerInvitedFragment`, `OrganizerCancelledFragment`, `OrganizerEnrolledFragment`) based on tab selection. | Android `TabLayout`, `FragmentManager`   |
+| Provides a back button to return to the previous screen.                                                     | None                                      |
 
 ### **Attributes**
-- `ListView listViewEntrantsInvited`: The `ListView` used to display the list of invited entrants.
-- `Event event`: The event object passed to the fragment, containing the details of the current event.
-- `FirebaseFirestore db`: Firestore instance used to fetch entrant data.
-- `static final String ARG_EVENT`: Key for passing the event object as an argument to the fragment.
-
----
+- `FirebaseFirestore db`: Firestore instance for querying and managing event data.
+- `CollectionReference eventRef`: Reference to the `events` collection in Firestore.
+- `Event event`: The current event being managed by the organizer.
+- `FrameLayout frameLayout`: Layout container for displaying fragments based on the selected tab.
+- `TabLayout tabLayout`: Tab layout for switching between different categories (waitlist, invited, cancelled, enrolled).
 
 ### **Methods**
-
-#### **`OrganizerInvitedFragment` Constructor**
-- **Description**: Default constructor for the fragment.
-- **Parameters**: None.
-- **Returns**: None.
-
----
-
-#### **`OrganizerInvitedFragment newInstance(Event event)`**
-- **Description**: Factory method to create a new instance of the fragment with the provided event.
-- **Parameters**:
-  - `Event event`: The event object for which the fragment is displaying invited entrants.
-- **Returns**: A new `OrganizerInvitedFragment` instance.
+- `void onCreate(Bundle savedInstanceState)`: Initializes the activity, retrieves event data from Firestore, and sets up the tab layout for managing notifications.
+- `void setupTabLayout()`: Configures the `TabLayout` to load the appropriate fragment when a tab is selected.
+  - **Fragments Loaded:**
+    - `OrganizerWaitlistFragment` for waitlisted users.
+    - `OrganizerInvitedFragment` for invited users.
+    - `OrganizerCancelledFragment` for cancelled users.
+    - `OrganizerEnrolledFragment` for enrolled users.
+- `void setupBackButton()`: Configures the back button to navigate to the previous screen.
 
 ---
 
-#### **`void onCreate(Bundle savedInstanceState)`**
-- **Description**: Initializes the Firestore instance and retrieves the event passed as an argument.
-- **Parameters**:
-  - `Bundle savedInstanceState`: The saved instance state of the fragment.
-- **Returns**: None.
+# Profile
 
----
+## **Profile**
 
-#### **`View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)`**
-- **Description**: Inflates the layout for the fragment, sets up the `ListView`, and queries Firestore for the invited entrants.
-- **Parameters**:
-  - `LayoutInflater inflater`: Used to inflate the fragment's view.
-  - `ViewGroup container`: The parent container for the fragment's UI.
-  - `Bundle savedInstanceState`: The saved instance state of the fragment.
-- **Returns**: The inflated `View` for the fragment.
+| **Responsibilities**                                                                                     | **Collaborators** |
+| -------------------------------------------------------------------------------------------------------- | ----------------- |
+| Represents a user profile with basic information, including name, email, phone, and profile picture.    | None              |
+| Generates a default profile picture with user initials if no picture is provided.                       | `Context`         |
+| Saves profile picture data to local storage.                                                             | `File`, `Bitmap`, `Canvas` |
 
----
+### **Attributes**
+- `String name`: The user's name.
+- `String email`: The user's email address.
+- `String phone`: The user's phone number.
+- `String profilePicturePath`: The file path for the profile picture.
+- `boolean usingDefaultPicture`: Indicates if the user is using the default profile picture.
+- `boolean adminNotifications`: Indicates if the user wants admin notifications.
 
-### **Firestore Query Logic**
-1. Retrieves the list of device IDs for the invited entrants from the `Event` object (`event.getSelected()`).
-2. Queries the `profiles` collection in Firestore to get the names associated with the device IDs.
-3. Populates the `EntrantListsArrayAdapter` with the retrieved names and updates the `ListView`.
+### **Methods**
+- `Profile()`: Default constructor for Firestore serialization.
+- `Profile(String name, String phone, String email, Context context)`: Constructor that initializes a new profile and generates a default profile picture if a context is provided.
+- `String getName()`: Retrieves the user's name.
+- `void setName(String name, Context context)`: Updates the user's name and regenerates the profile picture if using the default picture.
+- `String getEmail()`: Retrieves the user's email.
+- `void setEmail(String email)`: Updates the user's email.
+- `String getPhone()`: Retrieves the user's phone number.
+- `void setPhone(String phone)`: Updates the user's phone number.
+- `boolean getAdminNotifications()`: Retrieves the admin notifications setting.
+- `void setAdminNotifications(boolean adminNotifications)`: Updates the admin notifications setting.
+- `boolean isUsingDefaultPicture()`: Checks if the user is using the default profile picture.
+- `void setUsingDefaultPicture(boolean usingDefaultPicture)`: Updates the `usingDefaultPicture` flag.
+- `String getProfilePicturePath()`: Retrieves the file path of the profile picture.
+- `void setProfilePicturePath(String profilePicturePath)`: Updates the file path for the profile picture.
+- `String generateProfilePicture(String name, Context context)`: Generates a profile picture with the user's initials and saves it to local storage.
+- `String getInitials(String name)`: Extracts and returns the initials from the user's name.
+- `String saveBitmapAsImage(Bitmap bitmap, Context context, String name)`: Saves the generated bitmap image to the app's file directory and returns the file path.
 
 ---
