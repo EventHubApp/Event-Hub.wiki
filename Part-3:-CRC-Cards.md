@@ -49,6 +49,96 @@
 
 ---
 
+## **SignUpActivity**
+
+| **Responsibilities**                                                                                   | **Collaborators**            |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| Provides a sign-up interface for new users, allowing them to input their name, email, and phone number. | `FirebaseFirestore`, `Profile` |
+| Validates the user's input for name, email, and phone number.                                          | None                         |
+| Saves the user's information to both the device (`SharedPreferences`) and Firestore.                  | `Firestore profiles` collection |
+| Displays a success message upon successful sign-up.                                                   | None                         |
+| Prevents navigation back to the sign-up screen after successful registration by finishing the activity. | None                         |
+
+### **Attributes**
+- `FirebaseFirestore db`: Firestore database instance.
+- `CollectionReference usersRef`: Reference to the `profiles` collection in Firestore.
+- **Binding and Input Fields**:
+  - `SignUpActivityBinding binding`: Binds the UI components to the activity.
+  - `EditText nameInput`: Input field for the user's name.
+  - `EditText emailInput`: Input field for the user's email.
+  - `EditText phoneInput`: Input field for the user's phone number.
+- **Strings**:
+  - `String name`: Stores the user's input for their name.
+  - `String email`: Stores the user's input for their email.
+  - `String phoneNumber`: Stores the user's input for their phone number.
+
+### **Methods**
+- `void onCreate(Bundle savedInstanceState)`: Initializes the activity, sets up UI elements, and assigns click listeners for sign-up actions.
+- `private boolean validateInputs()`: Validates the user's inputs for name, email, and phone number. Returns `true` if inputs are valid, otherwise displays appropriate error messages.
+- `private void saveUserInfoToDevice()`: Saves the user's information (name, email, phone) and a sign-up flag to `SharedPreferences`.
+- `void saveUserInfoToFirebase()`: Saves the user's information as a `Profile` object to Firestore, using the device ID as the document ID.
+
+---
+
+## **UserEventNotifications**
+
+| **Responsibilities**                                                                                         | **Collaborators** |
+| ------------------------------------------------------------------------------------------------------------ | ----------------- |
+| Represents notifications about events associated with a user.                                                | None              |
+| Stores and provides access to details about an event, including its name, date, time, location, and event ID. | None              |
+
+### **Attributes**
+- `String name`: The name of the event.
+- `String date`: The date of the event.
+- `String time`: The time of the event.
+- `String location`: The location of the event.
+- `String eventId`: The unique identifier of the event.
+
+### **Methods**
+- `UserEventNotifications(String name, String date, String time, String location, String eventId)`: Constructor to initialize the event notification details.
+- **Getters**:
+  - `String getName()`: Returns the name of the event.
+  - `String getDate()`: Returns the date of the event.
+  - `String getTime()`: Returns the time of the event.
+  - `String getLocation()`: Returns the location of the event.
+  - `String getEventId()`: Returns the unique identifier of the event.
+
+---
+
+## **UserNotifications**
+
+| **Responsibilities**                                                                                           | **Collaborators**                   |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Displays a list of event notifications for the user.                                                          | `FirebaseFirestore`                |
+| Fetches the facility ID and location (city, country) associated with the user from Firestore.                  | Firestore `facilities` collection   |
+| Retrieves the list of invited events for the user from Firestore and displays them.                            | Firestore `entrants` collection     |
+| Fetches and displays event details such as name, date, time, and location.                                     | Firestore `events` collection       |
+| Updates the UI with real-time changes in the user's invited events.                                            | `EventNotificationsArrayAdapter`    |
+
+### **Attributes**
+- `FirebaseFirestore db`: Firestore database instance.
+- `CollectionReference eventsRef`: Reference to the `events` collection in Firestore.
+- `CollectionReference entrantRef`: Reference to the `entrants` collection in Firestore.
+- `CollectionReference organizersRef`: Reference to the `organizers` collection in Firestore.
+- `CollectionReference facilitiesRef`: Reference to the `facilities` collection in Firestore.
+- `ArrayList<UserEventNotifications> eventList`: List of event notifications to display.
+- `EventNotificationsArrayAdapter adapter`: Adapter for binding event notifications to the ListView.
+
+### **Methods**
+- **Lifecycle Methods**:
+  - `void onCreate(Bundle savedInstanceState)`: Initializes Firestore references, sets up the adapter, and begins fetching event notifications.
+  
+- **Fetching Methods**:
+  - `void fetchFacilityIdAndInvitedEvents()`: Fetches the facility ID associated with the current user and proceeds to fetch invited events.
+  - `void fetchFacilityLocationAndInvitedEvents(String deviceId, String facilityId)`: Retrieves the facility's location and fetches the user's invited events.
+  - `void fetchInvitedEvents(String deviceId, String location)`: Retrieves the list of invited event IDs from the `entrants` collection for the current user.
+  - `void fetchEventDetails(List<String> eventIds, String location)`: Fetches detailed event data for each invited event ID and adds it to the notification list.
+
+- **Helper Methods**:
+  - **Commentary**: Placeholder for logic related to accepting/declining invitations, updating event and entrant data accordingly.
+
+---
+
 # Entrant
 
 ## Entrant
@@ -478,5 +568,53 @@
 - `String generateProfilePicture(String name, Context context)`: Generates a profile picture with the user's initials and saves it to local storage.
 - `String getInitials(String name)`: Extracts and returns the initials from the user's name.
 - `String saveBitmapAsImage(Bitmap bitmap, Context context, String name)`: Saves the generated bitmap image to the app's file directory and returns the file path.
+
+---
+
+## **ProfileActivity**
+
+| **Responsibilities**                                                                                     | **Collaborators** |
+| -------------------------------------------------------------------------------------------------------- | ----------------- |
+| Manages the user's profile, allowing them to view and edit their information, such as name, email, phone, and profile picture. | `FirebaseFirestore`, `Profile` |
+| Provides options to enable/disable admin notifications and update preferences in Firestore.             | `Firestore profiles` collection |
+| Handles user interactions, such as editing profile information, changing profile pictures, and toggling notification preferences. | None              |
+| Validates user inputs for profile fields to ensure proper formatting.                                   | None              |
+| Updates the UI dynamically based on user actions or changes in Firestore.                              | None              |
+
+### **Attributes**
+- `FirebaseFirestore db`: Firestore database instance.
+- `CollectionReference profilesRef`: Reference to the `profiles` collection in Firestore.
+- `Profile profile`: The `Profile` object representing the user's data.
+- `String userId`: Unique device ID for the user, retrieved from `Settings.Secure`.
+- **UI Elements**:
+  - `TextView usernameText`: Displays the user's name.
+  - `EditText nameEditText`: Editable field for the user's name.
+  - `EditText emailEditText`: Editable field for the user's email.
+  - `EditText phoneEditText`: Editable field for the user's phone number.
+  - `ImageView profilePhoto`: Displays the user's profile picture.
+  - `ImageView backButton`: Navigates back to the previous screen.
+  - `ImageView notificationsIcon`: Displays the status of admin notifications.
+  - `Switch notificationsSwitch`: Toggles admin notifications on/off.
+  - `Button editProfileButton`: Initiates profile editing mode.
+  - `Button editPictureButton`: Opens a dialog to change the profile picture.
+  - `Button confirmButton`: Confirms changes to the profile (visible only in edit mode).
+  - `Button cancelButton`: Cancels changes to the profile (visible only in edit mode).
+- **Constants**:
+  - `int REQUEST_CODE_PICK_IMAGE`: Request code for the image picker activity.
+
+### **Methods**
+- `void onCreate(Bundle savedInstanceState)`: Initializes the activity, loads user data from Firestore, and sets up UI elements.
+- `private void updateUIWithProfile()`: Updates the UI fields with data from the `Profile` object.
+- `private void setFieldsEditable(boolean isEditable)`: Toggles editability of profile fields.
+- `private boolean validateInputs()`: Validates user input for name, email, and phone fields.
+- `private void updateProfilePicture(Uri imageUri)`: Updates the profile picture path in the `Profile` object and Firestore.
+- `protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data)`: Handles the result of the image picker activity.
+- `private void openImagePicker(ImageView selectedImageView)`: Opens the image picker to select a new profile picture.
+- `private void showEditPictureDialog()`: Displays a dialog for selecting and updating the profile picture.
+- Back button listener: Navigates back to the previous screen.
+- Edit profile button listener: Enables edit mode for profile fields.
+- Confirm button listener: Validates and saves profile changes to Firestore.
+- Cancel button listener: Cancels editing and reverts changes to the original profile data.
+- Notifications switch listener: Toggles admin notifications and updates Firestore.
 
 ---
