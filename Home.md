@@ -13,6 +13,7 @@ Welcome to the Slacks-LottoEvent wiki!
 - [[Meeting Minutes 2]]
 - [[Meeting Minutes 3]]
 - [[Meeting Minutes 4]]
+- [[Meeting Minutes 5]]
 ## Project Progression
 - Part 1:
 	- [Meeting Notes](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Meeting-Minutes-1)
