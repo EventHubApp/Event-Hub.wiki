@@ -9,7 +9,6 @@ Backlog:
 - [ ] **US 01.01.02** - Risk Level: High, Story Points: 1
 - [x] **US 01.02.01** - Risk Level: High, Story Points: 1
 - [ ] **US 01.02.02** - Risk Level: Medium, Story Points: 1
-- [ ] **US 01.02.03** - Risk Level: High, Story Points: 1
 - [ ] **US 01.03.01** - Risk Level: Medium, Story Points: 4
 - [x] **US 01.03.02** - Risk Level: Low, Story Points: 3
 - [ ] **US 01.03.03** - Risk Level: Low, Story Points: 5
