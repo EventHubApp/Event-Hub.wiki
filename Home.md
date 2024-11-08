@@ -4,7 +4,7 @@ Welcome to the Slacks-LottoEvent wiki!
 | Name              | Github Username  |
 | ----------------- | ---------------- |
 | Daniel Cui        | YuHuaiCui        |
-| Jonanthan Scruggs | Jonathan-Scruggs |
+| Jonathan Scruggs | Jonathan-Scruggs |
 | Peter Davidson    | pmaxwell123      |
 | Sohana Dhinsa     | sdhinsa11        |
 | Divya Prasad      | DivyaPrasad05    |
