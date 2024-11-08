@@ -329,6 +329,32 @@
 
 # Fragment
 
+## **AddFacilityFragment**
+
+| **Responsibilities**                                                                                      | **Collaborators**                       |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Provides a dialog for creating or editing a facility, capturing details such as name, address, city, province, country, and postal code. | `Facility`, `AddFacilityDialogListener` |
+| Initializes UI elements to display current facility details if editing an existing facility.             | None                                    |
+| Validates user input for required fields (e.g., facility name, street address, city).                    | `Facility`                              |
+| Calls methods in `AddFacilityDialogListener` to handle adding or updating a facility.                    | `AddFacilityDialogListener`             |
+
+### **Attributes**
+- `Facility facility`: Stores the facility object to edit or create.
+- `Boolean isEdit`: Indicates if the dialog is in edit mode.
+- `AddFacilityDialogListener listener`: Interface listener for handling add/update actions in the parent activity or fragment.
+
+### **Methods**
+- **Lifecycle Methods**:
+  - `void onAttach(Context context)`: Attaches the dialog to its parent fragment or activity, ensuring it implements `AddFacilityDialogListener`.
+  - `Dialog onCreateDialog(Bundle savedInstanceState)`: Initializes the dialog, binds UI elements, and sets up the validation and confirm button logic.
+
+- **Helper Methods**:
+  - `AddFacilityFragment(Facility facility, Boolean isEdit)`: Constructor to initialize a new instance with an existing facility for editing.
+  - `AddFacilityFragment()`: Default constructor for creating a new facility.
+
+
+---
+
 ## ManageMyEventsFragment
 | **Responsibilities**                                                                                                                                                 | **Collaborators**                 |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
