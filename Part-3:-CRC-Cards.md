@@ -113,6 +113,14 @@
 
 # Facility
 
+## Facility
+| Responsibilities                                                                                   | Collaborators |
+| -------------------------------------------------------------------------------------------------- | ------------- |
+| Represents a location where an event can be held.                                                 |               |
+| Stores details about the facility, including name, address, city, province, country, and postal code. |               |
+| Maintains identifiers for the facility (`facilityId`), organizer (`organizerId`), and device (`deviceId`). |               |
+| Provides getter and setter methods for all attributes, allowing access and updates to facility information. |               |
+
 ## AddFacilityFragment
 | Responsibilities                                                                                      | Collaborators               |
 | ----------------------------------------------------------------------------------------------------- | --------------------------- |
