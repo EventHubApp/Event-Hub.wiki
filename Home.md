@@ -24,4 +24,5 @@ Welcome to the Slacks-LottoEvent wiki!
 	- [Project Backlog/Kanban Board](https://github.com/orgs/CMPUT301F24slacks/projects/3)
 - Part 3:
 	- [Part 3: Sprint Planning](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Sprint-Planning)
-	- [Part 3 UML Diagram.pdf](https://github.com/user-attachments/files/17684171/Project.Part.3.UML.Diagram.pdf)
+	- [Part 3: UML Diagram.pdf](https://github.com/user-attachments/files/17684171/Project.Part.3.UML.Diagram.pdf)
+	- [Project Backlog/Kanban Board](https://github.com/orgs/CMPUT301F24slacks/projects/3)
