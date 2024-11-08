@@ -1,3 +1,3 @@
-- Week 1:
-- Week 2:
-- Week 3:
+- [Week 1](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-1-Sprinting-Planning)
+- [Week 2](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-2-Sprint-Planning)
+- [Week 3](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-3-Sprint-Planning)
