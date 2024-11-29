@@ -40,5 +40,5 @@ Welcome to the Slacks-LottoEvent wiki!
 - Part 4:
 	- [[Meeting Minutes 7]]
 	- [[Meeting Minutes 8]]
-        - [Part 4: Sprint Planning](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Sprint-Planning)
+       - [Part 4: Sprint Planning](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Sprint-Planning)
        
