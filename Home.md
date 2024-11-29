@@ -38,6 +38,5 @@ Welcome to the Slacks-LottoEvent wiki!
 	- [Part 3: Storyboard](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Part-3:-Storyboard)
 	- [Project Backlog/Kanban Board](https://github.com/orgs/CMPUT301F24slacks/projects/3)
 - Part 4:
-
         - [[Meeting Minutes 7]]
 	- [[Meeting Minutes 8]]
