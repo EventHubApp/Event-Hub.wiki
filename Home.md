@@ -15,6 +15,7 @@ Welcome to the Slacks-LottoEvent wiki!
 - [[Meeting Minutes 4]]
 - [[Meeting Minutes 5]]
 - [[Meeting Minutes 6]]
+- [[Meeting Minutes 7]]
 ## Project Progression
 - Part 1:
 	- [Meeting Minutes 1](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Meeting-Minutes-1)
@@ -36,3 +37,6 @@ Welcome to the Slacks-LottoEvent wiki!
 	- [Part 3: UML Diagram.pdf](https://github.com/user-attachments/files/17684171/Project.Part.3.UML.Diagram.pdf)
 	- [Part 3: Storyboard](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Part-3:-Storyboard)
 	- [Project Backlog/Kanban Board](https://github.com/orgs/CMPUT301F24slacks/projects/3)
+- Part 4:
+        - [[Meeting Minutes 7]]
+        - [[Meeting Minutes 8]]
