@@ -122,6 +122,5 @@ Project Part 4 checklist:
 - [ ] Tests \- work in progress   
 - [ ] UML Diagram  
 - [ ] Finish App   
-- [ ] Implement feedback from project part 2  
 - [ ] Documentation   
 - [ ] Backlog is up to date 
