@@ -2,4 +2,4 @@
 - [Week 2](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-2-Sprint-Planning)
 - [Week 3](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-3-Sprint-Planning)
 - [Week 5](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-5-Sprint-Planning)
-- [Week 5](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-6(Final)-Spring-Planning)
+- [Week 6](https://github.com/CMPUT301F24slacks/Slacks-LottoEvent/wiki/Week-6(Final)-Spring-Planning)
