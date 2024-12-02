@@ -2,18 +2,18 @@
 Backlog:
 
 - [x] ~~US 02.05.01~~  
-- [ ] US 02.07.01  
-- [ ] US 02.07.02  
-- [ ] US 02.07.03  
-- [ ] US 02.02.02  
-- [ ] US 03.01.01 As an administrator, I want to be able to remove events.  
-- [ ] US 03.02.01 As an administrator, I want to be able to remove profiles.  
-- [ ] US 03.03.01 As an administrator, I want to be able to remove images.  
-- [ ] US 03.03.02 As an administrator, I want to be able to remove hashed QR code data  
-- [ ] US 03.04.01 As an administrator, I want to be able to browse events.  
-- [ ] US 03.05.01 As an administrator, I want to be able to browse profiles.  
-- [ ] US 03.06.01 As an administrator, I want to be able to browse images.  
-- [ ] US 03.07.01 As an administrator I want to remove facilities that violate app policy
+- [x] US 02.07.01  
+- [x] US 02.07.02  
+- [x] US 02.07.03  
+- [x] US 02.02.02  
+- [x] US 03.01.01 As an administrator, I want to be able to remove events.  
+- [x] US 03.02.01 As an administrator, I want to be able to remove profiles.  
+- [x] US 03.03.01 As an administrator, I want to be able to remove images.  
+- [x] US 03.03.02 As an administrator, I want to be able to remove hashed QR code data  
+- [x] US 03.04.01 As an administrator, I want to be able to browse events.  
+- [x] US 03.05.01 As an administrator, I want to be able to browse profiles.  
+- [x] US 03.06.01 As an administrator, I want to be able to browse images.  
+- [x] US 03.07.01 As an administrator I want to remove facilities that violate app policy
 
 Sprint Goal:  
 Complete all these user stories by next Monday to have a complete app. Integrate the feedback and missing edge cases into our code (down below). As well, connect everything to ensure a smooth app flow. 
@@ -30,26 +30,26 @@ Assigning Backlog:
 Sohana:
 
 - [x] ~~US 02.05.01~~  
-- [ ] US 02.07.01  
-- [ ] US 02.07.02  
-- [ ] US 02.07.03
+- [x] US 02.07.01  
+- [x] US 02.07.02  
+- [x] US 02.07.03
 
 Divya:
 
-- [ ] US 02.04.01  
-- [ ] US 02.04.02  
-- [ ] US 02.05.03  
-- [ ] US 02.06.04 \- will be done this weekend   
-- [ ] Also fixing some facility bugs \+ refactoring manage my events fragment
+- [x] US 02.04.01  
+- [x] US 02.04.02  
+- [x] US 02.05.03  
+- [x] US 02.06.04 \- will be done this weekend   
+- [x] Also fixing some facility bugs \+ refactoring manage my events fragment
 
 Daniel:
 
-- [ ] US 01.03.01  
-- [ ] Refactoring to use singleton design for firebase connections, ViewModel for data access, and MVVM architecture
+- [x] US 01.03.01  
+- [x] Refactoring to use singleton design for firebase connections, ViewModel for data access, and MVVM architecture
 
 Jonathan:
 
-- [ ] US 02.02.02
+- [x] US 02.02.02
 
 Peter:
 
