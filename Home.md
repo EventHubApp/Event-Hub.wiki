@@ -1,4 +1,4 @@
-Welcome to the Slacks-LottoEvent wiki!
+Welcome to the Event Hub wiki!
 
 ## The Team:
 | Name              | Github Username  |
